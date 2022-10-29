@@ -6,10 +6,10 @@ const bands = new Bands();
 
 console.log('init server');
 
-bands.addBand(new Band('Queen'));
-bands.addBand(new Band('Bon Jovi'));
-bands.addBand(new Band('Heroes del Silencio'));
-bands.addBand(new Band('Metalica'));
+//bands.addBand(new Band('Queen'));
+//bands.addBand(new Band('Bon Jovi'));
+//bands.addBand(new Band('Heroes del Silencio'));
+//bands.addBand(new Band('Metalica'));
 
 console.log(bands);
 
