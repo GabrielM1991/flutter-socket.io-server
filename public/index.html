@@ -12,16 +12,29 @@
     <script>
         var socket= io();
         socket.on('connect', function(){
-            console.log('Conectado al servidor')
+            console.log('Conectado al servidor');
         });
         socket.on('disconnect', function(){
-            console.log('Perdimos conexion con el servidor')
+            console.log('Perdimos conexion con el servidor');
+        });
+        socket.on('desconectar',function(){
+            console.log('cliente desconectado');
         });
 
-        socket.emit('mensaje',{nombre:'Gabriel',})
-        socket.on('mensaje',function(payload){
+        //socket.emit('mensaje',{nombre:'Gabriel',})
+        socket.on('nuevo-mensaje',function(payload){
             console.log('Escuchando:',payload);
         });
+        
+        socket.on('flutter',function(payload){
+            console.log(payload);
+        });
+        socket.on('active-bands',function(bands){
+            console.clear();
+            console.table(bands);
+        });
+
+
     </script>
 </body>
 </html>
