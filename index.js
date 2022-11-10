@@ -5,6 +5,13 @@ require('dotenv').config();
 //App de express
 const app = express();
 
+//DB Config
+const {dbConnection}= require('./database/config');
+dbConnection();
+
+//Lectura y parseo del body
+app.use(express.json());
+
 
 //Node Server
 const server = require('http').createServer(app);
@@ -19,6 +26,8 @@ const publicPath = path.resolve(__dirname, 'public');
 
 app.use(express.static(publicPath));
 
+//Mis Rutas
+app.use('/api/login', require('./routes/auth'));
 
 server.listen(process.env.PORT,(err)=>{
     if(err) throw new Error(err);

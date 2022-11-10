@@ -24,39 +24,39 @@ io.on('connection', client => {
         io.emit('desconectar');
     });
   
-    client.on('mensaje', (payload)=>{
-        console.log('Mensaje!!!',payload);
-        io.emit('mensaje',{admin:'Nuevo Mensaje'});
-});
+//     client.on('mensaje', (payload)=>{
+//         console.log('Mensaje!!!',payload);
+//         io.emit('mensaje',{admin:'Nuevo Mensaje'});
+// });
 
 
 
-client.on('emitir-mensaje', (payload)=>{
-    // io.emit('nuevo-mensaje',payload); //Emite a todos los clientes
-    client.broadcast.emit('nuevo-mensaje',payload);//Emite a todos, menos al que lo emitio
-    console.log(payload);
-    //client.emit('nuevo-mensaje',payload);
-});
-    client.on('conectado-flutter',()=>{
-        console.log('Conectado desde flutter');
-        client.broadcast.emit('flutter','conectado desde flutter');
+// client.on('emitir-mensaje', (payload)=>{
+//     // io.emit('nuevo-mensaje',payload); //Emite a todos los clientes
+//     client.broadcast.emit('nuevo-mensaje',payload);//Emite a todos, menos al que lo emitio
+//     console.log(payload);
+//     //client.emit('nuevo-mensaje',payload);
+// });
+//     client.on('conectado-flutter',()=>{
+//         console.log('Conectado desde flutter');
+//         client.broadcast.emit('flutter','conectado desde flutter');
     
-    });
-    client.on('vote-band',(payload)=>{
-        //console.log(payload);
-        bands.voteBand(payload.id);
-        io.emit('active-bands',bands.getBands());
-    });
+//     });
+//     client.on('vote-band',(payload)=>{
+//         //console.log(payload);
+//         bands.voteBand(payload.id);
+//         io.emit('active-bands',bands.getBands());
+//     });
 
-    client.on('add-band',(payload)=>{
-        const newBand = new Band(payload.name);
-        bands.addBand(newBand);
-        io.emit('active-bands',bands.getBands());
-    });
-    client.on('delete-band',(payload)=>{
-        bands.deleteBand(payload.id);
-        io.emit('active-bands',bands.getBands());
-    });
+//     client.on('add-band',(payload)=>{
+//         const newBand = new Band(payload.name);
+//         bands.addBand(newBand);
+//         io.emit('active-bands',bands.getBands());
+//     });
+//     client.on('delete-band',(payload)=>{
+//         bands.deleteBand(payload.id);
+//         io.emit('active-bands',bands.getBands());
+//     });
     
 
 });
