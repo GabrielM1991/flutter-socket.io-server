@@ -16,12 +16,43 @@ console.log(bands);
 
 //Mensajes de Sockets
 const {io} = require('../index');
-io.on('connection', client => {
+const { comprobarJWT } = require('../helpers/jwt');
+const { Socket } = require('socket.io');
+const {usuarioConectado,usuarioDesconectado, grabarMensaje} = require('../controllers/socket');
+io.on('connection', (client) => {
     console.log('Cliente conectado');
+
+    // Verificando el JWT del cliente conectado
+        //client.io.h
+    console.log(client.handshake.headers['x-token']);
+    const [valido, uid] = comprobarJWT(client.handshake.headers['x-token']);
+    console.log(valido,uid);
+    //Verificar autenticacion
+    if(!valido){
+       return client.disconnect();
+    }
+    //Cliente autenticado
+     usuarioConectado(uid);
+
+     //Ingresar un usuario a una sala en especifico
+    client.join(uid);
+
+    //Escuchar al cliente el mensaje-personal
+    client.on('mensaje-personal',async (payload)=>{
+        //console.log(payload);
+        //TODO: Grabar mensaje
+       await grabarMensaje(payload);
+        io.to(payload.para).emit('mensaje-personal',payload);
+    });
+
+    console.log('Cliente autenticado');
+
+
     client.emit('active-bands',bands.getBands());
     client.on('disconnect', () => { 
-        //console.log('Cliente desconectado');
+        console.log('Cliente desconectado');
         io.emit('desconectar');
+        usuarioDesconectado(uid);
     });
   
 //     client.on('mensaje', (payload)=>{
